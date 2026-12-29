@@ -33,14 +33,15 @@ Por exemplo, um cliente da **PON3** envia PPPoE pela **ETH1**. A OLT traduz a VL
 
 ![Tela de exportação do backup e botão Salvar configuração na parte inferior](/assets/screenshots/rede-infra/vsol-vlan-por-pon/backup.png)
 
-## 2. Preparar o concentrador e o uplink
+## 2. Cadastrar uma rede por VLAN no LHISP e preparar o uplink
 
 No exemplo, a **GE0/4** da OLT está ligada à **sfp-sfpplus4** do MikroTik. Adapte as portas à instalação.
 
-1. No MikroTik, em **Interfaces → VLAN**, confira ou crie as interfaces da tabela, cada uma com seu VLAN ID. Use a interface que recebe as tags. Se o uplink participar de uma bridge com filtragem de VLAN, confira também a bridge e a tabela de VLANs.
-2. Em **PPP → PPPoE Servers**, verifique se o concentrador atende cada interface VLAN com o perfil e a autenticação previstos. Mantenha o serviço anterior disponível durante a migração.
-3. Na OLT, acesse **Switch → VLAN → Criar**, informe `401-408` e clique em **Enviar**. Se alguma VLAN já existir, confira seu uso antes de reutilizá-la.
-4. Edite cada VLAN pelo ícone de lápis. Na linha **GE0/4**, marque **Tag** e envie. Confira as oito linhas na coluna **Portas Tag**.
+1. No LHISP, acesse **Rede e Infraestrutura → Servidores** e confira se o MikroTik está cadastrado como **Servidor de Acesso/PPPoE**. Se necessário, siga o guia [Cadastrar servidor](/rede-infra/cadastrar-servidor).
+2. Em **Rede e Infraestrutura → Redes → Novo**, [cadastre uma rede de acesso](/rede-infra/cadastrar-rede) para cada VLAN da tabela. Selecione o concentrador e a interface VLAN correspondente. Para a tecnologia **GPON**, informe a OLT, o slot, a porta PON, o uplink e a VLAN. Por exemplo, na **PON3**, use a interface `vlan403`, o uplink **GE0/4** e a VLAN **403**.
+3. Salve cada rede. O LHISP cria automaticamente o servidor PPPoE na interface da rede. Neste exemplo, são oito redes, de `vlan401` a `vlan408`. Mantenha o serviço anterior disponível durante a migração.
+4. Como o LHISP também solicita a configuração do uplink da OLT, confira em **Switch → VLAN** quais VLANs de 401 a 408 já existem. Se faltar alguma, use **Criar**, informe apenas as VLANs ausentes e clique em **Enviar**.
+5. Confira se **GE0/4** aparece em **Portas Tag** nas oito VLANs. Se necessário, edite a VLAN pelo ícone de lápis, marque **Tag** na linha **GE0/4** e envie.
 
 A GE0/4 já operava em modo **Hybrid**, com PVID 1 e VLAN 1 **Untag**. Esses valores foram preservados. Mantenha a configuração nativa da sua rede e evite alterar as demais portas.
 
@@ -116,7 +117,7 @@ Em **Sistema → Gerenciamento de Dispositivos → Arquivo de Configuração**, 
 | Sintoma | O que conferir |
 |---|---|
 | ONU online, sem MAC na VLAN de destino | ETH1, GEMport, VLAN do usuário e tradução da porta de serviço |
-| MAC na VLAN correta, sem sessão PPPoE | Tag na GE0/4, transporte até o concentrador, VLAN ID e servidor PPPoE |
+| MAC na VLAN correta, sem sessão PPPoE | Tag na GE0/4, transporte até o concentrador, VLAN ID e vínculo da rede com o servidor e a interface VLAN no LHISP |
 | ONU nova com VLAN incorreta | PON selecionada, perfil de linha associado, perfil SRV e vínculo efetivamente aplicado |
 
 Se a ONU de teste perder o serviço, interrompa o lote. Restaure o mapeamento anterior dessa ONU e confira a reconexão. Se necessário, reverta os vínculos de aprendizado e os demais mapeamentos alterados. Só remova VLANs depois de confirmar que nenhum serviço depende delas. A restauração integral do backup substitui a configuração e reinicia a OLT.
