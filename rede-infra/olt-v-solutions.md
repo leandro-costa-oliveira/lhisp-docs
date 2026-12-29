@@ -12,6 +12,8 @@ description: Diferenças entre integração V-Solutions EPON por SNMP e VSOL GPO
 
 Registrar o procedimento descrito na wiki para configurar uma **OLT V-Solutions** e integrar o equipamento ao ecossistema **LHISP**.
 
+Para separar o tráfego PPPoE por porta na interface web da OLT, consulte [VSOL GPON — VLAN por PON e provisionamento automático](/rede-infra/vsol-vlan-por-pon).
+
 ## Escolher o cadastro correto
 
 O LHISP possui dois caminhos separados. Confirme a tecnologia antes de cadastrar:
