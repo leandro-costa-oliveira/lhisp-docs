@@ -34,6 +34,7 @@ Esta documentação explica não apenas as telas, mas também as relações entr
 
 ## Guias por tarefa
 
+- [Conferir as configurações do nobreak MUST HBP1500 recomendadas pela Ensolar](/rede-infra/nobreak-must).
 - [Configurar planos dependentes e vincular extras à internet](/cadastros/financeiro/planos-dependentes).
 - [Alterar preferências de SMS em massa](/contratos/alteracoes-em-massa).
 - [Compensar baixa entre cobranças](/financeiro/compensacao-de-baixa) e [consultar o QR Code Pix](/financeiro/pix).
